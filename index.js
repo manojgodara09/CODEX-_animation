@@ -6,23 +6,24 @@ document.addEventListener("DOMContentLoaded", () => {
     let counter = { value: 0 };
     tlLoader.to(counter, {
         value: 100,
-        duration: 1.5,
+        duration: 0.6,
         ease: "power3.inOut",
         onUpdate: () => {
             document.getElementById("loader-counter").innerText = Math.round(counter.value).toString().padStart(3, '0');
             document.getElementById("loader-bar").style.width = `${counter.value}%`;
         }
     })
-    .to("#loader-text", { yPercent: -100, opacity: 0, duration: 0.8, ease: "power4.inOut" }, "+=0.2")
-    .to("#preloader", { yPercent: -100, duration: 1, ease: "power4.inOut" }, "-=0.4")
+    .to("#loader-text", { yPercent: -100, opacity: 0, duration: 0.4, ease: "power4.inOut" })
+    .to("#preloader", { yPercent: -100, duration: 0.6, ease: "power4.inOut" }, "-=0.2")
+    // Let visitors scroll as soon as the loading screen has lifted
+    .call(() => {
+        document.body.classList.remove("overflow-hidden");
+    })
     .fromTo(".gs-reveal", 
         { y: 50, opacity: 0 }, 
         { y: 0, opacity: 1, stagger: 0.1, duration: 1, ease: "power3.out", clearProps: "all" }, 
         "-=0.5"
-    )
-    .call(() => {
-        document.body.classList.remove("overflow-hidden");
-    });
+    );
 
     // --- 2. SMOOTH SCROLL (LENIS) ---
     const lenis = new Lenis({
