@@ -89,6 +89,15 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // Load and play the portfolio card videos only when they are near the screen
+    const cardObserver = new IntersectionObserver((entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+            if (isIntersecting) target.play().catch(() => {});
+            else target.pause();
+        });
+    }, { rootMargin: '200px' });
+    document.querySelectorAll('video[data-autoplay]').forEach(video => cardObserver.observe(video));
+
     // --- 6. ACCORDION LOGIC ---
     const accordionItems = document.querySelectorAll('.accordion-item');
     accordionItems.forEach(item => {
@@ -159,12 +168,12 @@ document.addEventListener("DOMContentLoaded", () => {
             })
             .then(async (response) => {
                 // Success! Instantly redirect to your booking page
-                window.location.href = "https://cal.com/codex-animation-yzv32g/30min";
+                window.location.href = "https://calendly.com/manojgodaramg7/30min";
             })
             .catch(error => {
                 console.log(error);
                 // Even if it fails, push them to the calendar so you don't lose the lead
-                window.location.href = "https://cal.com/codex-animation-yzv32g/30min";
+                window.location.href = "https://calendly.com/manojgodaramg7/30min";
             });
         });
     }
